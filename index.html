@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preps - Learn with Leo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-blue': {
+                'light': '#6ea8ff',
+                'DEFAULT': '#0066ff',
+                'dark': '#0047b3',
+              },
+              'brand-yellow': {
+                'light': '#ffd966',
+                'DEFAULT': '#ffc107',
+                'dark': '#b38600',
+              },
+              'brand-white': '#ffffff',
+              'brand-gray': {
+                '100': '#f7fafc',
+                '200': '#edf2f7',
+                '300': '#e2e8f0',
+                '400': '#cbd5e0',
+                '500': '#a0aec0',
+                '600': '#718096',
+                '700': '#4a5568',
+                '800': '#2d3748',
+                '900': '#1a202c',
+              },
+              'correct': '#58a700',
+              'incorrect': '#ea2b2b',
+            },
+            fontFamily: {
+              sans: ['Nunito', 'sans-serif'],
+            },
+            boxShadow: {
+              'button': '0 5px 0 0 #0047b3',
+              'button-correct': '0 5px 0 0 #3e7a00',
+              'button-incorrect': '0 5px 0 0 #a41e1e',
+              'button-disabled': '0 5px 0 0 #9ca3af',
+              'inner-3d': 'inset 0 4px 6px rgba(0, 0, 0, 0.1)',
+            }
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.5.0/",
+    "@firebase/auth": "https://aistudiocdn.com/@firebase/auth@^1.11.1",
+    "@firebase/firestore": "https://aistudiocdn.com/@firebase/firestore@^4.9.2",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-gray-100 font-sans antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawaPay Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    <div id="payment-form" class="w-full max-w-sm p-8 bg-white rounded-lg shadow-md">
+        <h1 class="text-2xl font-bold text-center text-gray-800 mb-2">PawaPay Checkout</h1>
+        <p class="text-center text-gray-500 mb-6">Simulation de Paiement</p>
+        
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-600">Montant</label>
+            <p id="amount" class="text-3xl font-bold text-gray-900"></p>
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-600">ID de Dépôt</label>
+            <p id="deposit-id" class="text-xs text-gray-500 break-all"></p>
+        </div>
+        
+        <button id="pay-button" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors">
+            Confirmer le Paiement
+        </button>
+         <button id="fail-button" class="w-full mt-2 bg-red-600 text-white font-bold py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+            Simuler un échec
+        </button>
+    </div>
+
+    <div id="processing-view" class="hidden text-center">
+        <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-gray-600 font-bold mt-4">Traitement du paiement...</p>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const amount = params.get('amount') || '0';
+        const currency = params.get('currency') || '';
+        const depositId = params.get('depositId') || 'N/A';
+        const returnUrl = params.get('returnUrl') || window.location.origin;
+        const type = params.get('type') || 'unknown';
+
+        document.getElementById('amount').textContent = `${amount} ${currency}`;
+        document.getElementById('deposit-id').textContent = depositId;
+
+        const payButton = document.getElementById('pay-button');
+        const failButton = document.getElementById('fail-button');
+        const paymentForm = document.getElementById('payment-form');
+        const processingView = document.getElementById('processing-view');
+
+        function processRedirect(status) {
+            paymentForm.classList.add('hidden');
+            processingView.classList.remove('hidden');
+
+            const redirectParams = new URLSearchParams({
+                payment_status: status,
+                depositId: depositId,
+                type: type
+            });
+            
+            const finalUrl = `${returnUrl}?${redirectParams.toString()}`;
+
+            // Simulate network delay
+            setTimeout(() => {
+                window.location.href = finalUrl;
+            }, 2500);
+        }
+
+        payButton.addEventListener('click', () => processRedirect('SUCCESSFUL'));
+        failButton.addEventListener('click', () => processRedirect('FAILED'));
+    </script>
+</body>
+</html>
