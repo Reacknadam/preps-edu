@@ -8,7 +8,16 @@ import {
   HeartIcon, 
   MessageSquareIcon,
   LockSimpleIcon as LockIcon,
-  UserIcon
+  UserIcon,
+  MicIcon,
+  UsersIcon,
+  EditIcon,
+  DumbbellIcon,
+  BookTextIcon,
+  ClipboardIcon,
+  LanguagesIcon,
+  TrendingUpIcon,
+  ForumIcon
 } from './ui/Icons';
 import { LeoTheLeopard } from './Characters';
 
@@ -60,6 +69,116 @@ const SideNav: React.FC<SideNavProps> = ({
             icon: (
                 <div className="relative">
                     <MessageSquareIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'pronunciation',
+            label: 'Prononciation',
+            icon: (
+                <div className="relative">
+                    <MicIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'pronunciation',
+            label: 'Prononciation',
+            icon: (
+                <div className="relative">
+                    <MicIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'simulator',
+            label: 'Simulateur Oral',
+            icon: (
+                <div className="relative">
+                    <UsersIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'writing',
+            label: 'Atelier d\'écriture',
+            icon: (
+                <div className="relative">
+                    <EditIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'exercise',
+            label: 'Exercices',
+            icon: (
+                <div className="relative">
+                    <DumbbellIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'vocabulary',
+            label: 'Vocabulaire',
+            icon: (
+                <div className="relative">
+                    <BookTextIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'exam',
+            label: 'Examen Blanc',
+            icon: (
+                <div className="relative">
+                    <ClipboardIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'translator',
+            label: 'Traducteur',
+            icon: (
+                <div className="relative">
+                    <LanguagesIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'report',
+            label: 'Rapport',
+            icon: (
+                <div className="relative">
+                    <TrendingUpIcon className="w-6 h-6"/>
+                    {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
+                </div>
+            ),
+            premiumOnly: true
+        },
+        {
+            view: 'forum',
+            label: 'Forum',
+            icon: (
+                <div className="relative">
+                    <ForumIcon className="w-6 h-6"/>
                     {!hasPremium && <LockIcon className="absolute -top-1 -right-1 w-3 h-3 text-yellow-500" />}
                 </div>
             ),

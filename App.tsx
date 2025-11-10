@@ -24,6 +24,15 @@ import RefillLivesModal from './components/RefillLivesModal';
 import { ChatAI } from './components/ChatAI'; // ✅ Utilise useAuth() en interne
 import { SubscriptionPlans } from './components/SubscriptionPlans';
 import { AnnouncementBanner } from './components/AnnouncementBanner';
+import PronunciationCoach from './components/PronunciationCoach';
+import ConversationSimulator from './components/ConversationSimulator';
+import WritingWorkshop from './components/WritingWorkshop';
+import ExerciseGenerator from './components/ExerciseGenerator';
+import VocabularyTrainer from './components/VocabularyTrainer';
+import ExamSimulator from './components/ExamSimulator';
+import ContextualTranslator from './components/ContextualTranslator';
+import ProgressReport from './components/ProgressReport';
+import Forum from './components/Forum';
 
 const App: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -45,13 +54,27 @@ const App: React.FC = () => {
     return 0;
   };
 
+import { generateLearningPath } from './services/learningPathGenerator';
+// ... autres imports
+
+// ... dans le composant App
+
   const fetchUserData = useCallback(async (firebaseUser: any) => {
     let userData = await getUserData(firebaseUser.uid);
     if (!userData) {
       await createUserProfile(firebaseUser);
       userData = await getUserData(firebaseUser.uid);
+      // C'est un nouvel utilisateur, il passera par l'onboarding.
+      // Le parcours sera généré à la fin de l'onboarding.
       setView('onboarding');
     } else {
+      // Si l'utilisateur existe mais n'a pas de parcours, on en génère un.
+      if (!userData.learningPath || userData.learningPath.length === 0) {
+        const path = await generateLearningPath(userData.learningLevel || 'beginner');
+        await updateUserData(firebaseUser.uid, { learningPath: path });
+        userData.learningPath = path;
+      }
+
       const streak = calculateStreak(userData.lastLessonCompletedAt);
       if (streak !== userData.streak) {
         await updateUserData(firebaseUser.uid, { streak });
@@ -167,9 +190,15 @@ const App: React.FC = () => {
   
   const handleOnboardingComplete = async (level: User['learningLevel']) => {
     if (user) {
-      await updateUserData(user.uid, { learningLevel: level });
-      setUser({ ...user, learningLevel: level });
-      setView('path');
+      setAuthState('loading');
+      const path = await generateLearningPath(level);
+      await updateUserData(user.uid, { learningLevel: level, learningPath: path });
+      const updatedUser = { ...user, learningLevel: level, learningPath: path };
+      setUser(updatedUser);
+      // Après l'onboarding, on envoie l'utilisateur vers la page de souscription
+      // comme le requiert le nouveau flux de monétisation stricte.
+      setView('subscription');
+      setAuthState('authenticated');
     }
   };
 
@@ -208,13 +237,20 @@ const App: React.FC = () => {
   const renderView = () => {
     if (authState === 'loading') {
       return (
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="flex items-center justify-center min-h-screen bg-brand-blue">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-gold"></div>
         </div>
       );
     }
 
     if (user) {
+      // --- Logique du Mur de Paiement Infranchissable ---
+      // Si l'utilisateur n'est pas premium, la seule vue autorisée est la page d'abonnement.
+      if (!user.isPremium && view !== 'subscription') {
+        // Redirige de force vers la page d'abonnement.
+        setView('subscription');
+      }
+
       return (
         <div className="flex h-screen overflow-hidden">
           <SideNav 
@@ -225,46 +261,78 @@ const App: React.FC = () => {
             onRefillLives={() => setShowRefillLivesModal(true)}
             hasPremium={isPremium}
           />
-          <main className="flex-1 overflow-y-auto bg-gray-50 p-4 md:p-8">
-            {/* Bannière d'annonce */}
-            {!isPremium && view !== 'subscription' && (
-              <AnnouncementBanner onSubscribe={() => setView('subscription')} />
-            )}
-
-            {view === 'path' && (
+          <main className="flex-1 overflow-y-auto bg-brand-gray-100 p-4 md:p-8">
+            {/* Si l'utilisateur est premium, il voit le contenu normal */}
+            {isPremium && view === 'path' && (
               <LearningPath 
                 user={user} 
                 onLessonSelect={handleStartLesson} 
                 onViewChange={setView} 
                 hasPremium={isPremium}
-                onUpgradeRequired={() => setView('subscription')}
+                onUpgradeRequired={() => setView('subscription')} // Gardé par sécurité
               />
             )}
-            {view === 'lesson' && currentLesson && (
+            {isPremium && view === 'lesson' && currentLesson && (
               <LessonSession 
                 lesson={currentLesson} 
                 onComplete={handleLessonComplete} 
                 onBack={() => setView('path')} 
                 hasPremium={isPremium}
-                onUpgradeRequired={() => setView('subscription')}
+                onUpgradeRequired={() => setView('subscription')} // Gardé par sécurité
               />
             )}
-            {view === 'leaderboard' && <Leaderboard />}
-            {view === 'certification' && (
+            {isPremium && view === 'leaderboard' && <Leaderboard />}
+            {isPremium && view === 'certification' && (
               <Certification 
                 user={user} 
                 onStartPayment={handlePurchaseCertificate}
                 hasPremium={isPremium}
               />
             )}
-            {view === 'chat' && (
+            {isPremium && view === 'chat' && (
               <div className="max-w-4xl mx-auto h-[calc(100vh-200px)]">
-                {/* ✅ Plus de prop `user` — ChatAI utilise useAuth() */}
                 <ChatAI onUpgradeRequired={() => setView('subscription')} />
               </div>
             )}
+            {isPremium && view === 'pronunciation' && (
+              <PronunciationCoach />
+            )}
+            {isPremium && view === 'simulator' && (
+              <ConversationSimulator />
+            )}
+            {isPremium && view === 'writing' && (
+              <WritingWorkshop />
+            )}
+            {isPremium && view === 'exercise' && (
+              <ExerciseGenerator />
+            )}
+            {isPremium && view === 'vocabulary' && (
+              <VocabularyTrainer />
+            )}
+            {isPremium && view === 'exam' && (
+              <ExamSimulator />
+            )}
+            {isPremium && view === 'translator' && (
+              <ContextualTranslator />
+            )}
+            {isPremium && view === 'report' && user && (
+              <ProgressReport user={user} />
+            )}
+            {isPremium && view === 'forum' && (
+              <Forum />
+            )}
+
+            {/* La page d'abonnement est toujours accessible */}
             {view === 'subscription' && (
               <SubscriptionPlans onSubscribe={handleSubscribe} />
+            )}
+
+            {/* Affiche un message si un non-premium essaie d'accéder à une autre page (maintenu par setView) */}
+            {!isPremium && view !== 'subscription' && (
+               <div className="text-center p-10">
+                 <h2 className="text-2xl font-bold">Accès Réservé</h2>
+                 <p>Veuillez activer votre Pass Réussite pour accéder à cette section.</p>
+               </div>
             )}
           </main>
         </div>
