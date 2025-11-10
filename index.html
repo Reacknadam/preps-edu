@@ -13,14 +13,14 @@
           extend: {
             colors: {
               'brand-blue': {
-                'light': '#6ea8ff',
-                'DEFAULT': '#0066ff',
-                'dark': '#0047b3',
+                'light': '#d1e3ff',
+                'DEFAULT': '#0033a0', // Un bleu roi / bleu marine officiel
+                'dark': '#001a52',
               },
-              'brand-yellow': {
-                'light': '#ffd966',
-                'DEFAULT': '#ffc107',
-                'dark': '#b38600',
+              'brand-gold': {
+                'light': '#fffbe6',
+                'DEFAULT': '#d4af37', // Or / doré pour le prestige
+                'dark': '#a07d00',
               },
               'brand-white': '#ffffff',
               'brand-gray': {
@@ -34,18 +34,19 @@
                 '800': '#2d3748',
                 '900': '#1a202c',
               },
-              'correct': '#58a700',
-              'incorrect': '#ea2b2b',
+              'correct': '#1e8e3e', // Un vert plus sobre
+              'incorrect': '#d93025', // Un rouge plus formel
             },
             fontFamily: {
-              sans: ['Nunito', 'sans-serif'],
+              sans: ['"EB Garamond"', 'serif'],
+              display: ['"Trajan Pro"', 'serif'], // Une police "prestigieuse" pour les titres
             },
             boxShadow: {
-              'button': '0 5px 0 0 #0047b3',
-              'button-correct': '0 5px 0 0 #3e7a00',
-              'button-incorrect': '0 5px 0 0 #a41e1e',
-              'button-disabled': '0 5px 0 0 #9ca3af',
-              'inner-3d': 'inset 0 4px 6px rgba(0, 0, 0, 0.1)',
+              'button': '0 4px 0 0 #001a52',
+              'button-correct': '0 4px 0 0 #135725',
+              'button-incorrect': '0 4px 0 0 #8c1c13',
+              'button-disabled': '0 4px 0 0 #9ca3af',
+              'inner-3d': 'inset 0 3px 5px rgba(0, 0, 0, 0.15)',
             }
           },
         },
@@ -53,7 +54,8 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Note: Trajan Pro est une police Adobe, non disponible sur Google Fonts. J'utilise EB Garamond comme substitut. -->
   <script type="importmap">
 {
   "imports": {
